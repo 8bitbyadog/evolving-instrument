@@ -84,7 +84,7 @@ class MusicGadgetApp {
         }
 
         // Initialize Visualizer
-        this.visualizer = new Visualizer(this.audioContext);
+        this.visualizer = new Visualizer(this.audioEngine.audioContext);
         const vizCanvas = document.getElementById('visualizer-canvas');
         if (vizCanvas) {
             // Visualize from the master analyser (post-mastering)

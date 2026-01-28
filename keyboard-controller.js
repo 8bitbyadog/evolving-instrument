@@ -11,7 +11,13 @@ class KeyboardController {
         this.activeKeys = new Set();
         this.keyToNote = new Map();
         this.isShiftDown = false;
-        this.isCmdDown = false;
+        this.isOptDown = false;
+
+        // Keys
+        this.whiteKeys = ['a', 's', 'd', 'f', 'g', 'h', 'j', 'k', 'l', ';', "'"];
+        this.blackKeys = ['w', 'e', 't', 'y', 'u', 'o', 'p'];
+        this.octaveDownKey = 'z';
+        this.octaveUpKey = 'x';
 
         this.setupKeyMapping();
         this.bindEvents();
@@ -58,8 +64,8 @@ class KeyboardController {
             this.updateModifierUI();
             return;
         }
-        if (e.key === 'Control' || e.key === 'Meta') {
-            this.isCmdDown = true;
+        if (e.key === 'Alt') {
+            this.isOptDown = true;
             this.updateModifierUI();
             return;
         }
@@ -83,7 +89,7 @@ class KeyboardController {
         }
 
         // Action routing based on modifiers
-        if (this.isShiftDown && this.isCmdDown) {
+        if (this.isShiftDown && this.isOptDown) {
             // Punch-in FX triggers
             this.handleFXTrigger(key);
         } else if (this.isShiftDown) {
@@ -104,8 +110,8 @@ class KeyboardController {
             this.updateModifierUI();
             return;
         }
-        if (e.key === 'Control' || e.key === 'Meta') {
-            this.isCmdDown = false;
+        if (e.key === 'Alt') {
+            this.isOptDown = false;
             this.updateModifierUI();
             return;
         }
@@ -120,7 +126,7 @@ class KeyboardController {
         }
 
         // Stop punch-in FX if active
-        if (this.isCmdDown && this.isShiftDown) {
+        if (this.isOptDown && this.isShiftDown) {
             this.stopFXTrigger(key);
         }
     }
@@ -159,9 +165,9 @@ class KeyboardController {
 
     updateModifierUI() {
         const shiftBtn = document.getElementById('shift-indicator');
-        const cmdBtn = document.getElementById('cmd-indicator');
+        const optBtn = document.getElementById('opt-indicator');
         if (shiftBtn) shiftBtn.classList.toggle('active', this.isShiftDown);
-        if (cmdBtn) cmdBtn.classList.toggle('active', this.isCmdDown);
+        if (optBtn) optBtn.classList.toggle('active', this.isOptDown);
     }
 
     getMidiNote(key) {
@@ -254,21 +260,15 @@ class KeyboardController {
 
     updateUI() {
         // Update octave display
-        const octaveDisplay = document.getElementById('octave-display');
-        if (octaveDisplay) {
-            octaveDisplay.textContent = this.musicTheory.currentOctave;
+        const octaveNum = document.getElementById('octave-num');
+        if (octaveNum) {
+            octaveNum.textContent = this.musicTheory.currentOctave;
         }
 
         // Update mode display
-        const modeDisplay = document.getElementById('mode-display');
-        if (modeDisplay) {
-            modeDisplay.textContent = this.playMode.toUpperCase();
-        }
-
-        // Update key/scale display
-        const keyDisplay = document.getElementById('key-display');
-        if (keyDisplay) {
-            keyDisplay.textContent = `${this.musicTheory.currentKey} ${this.musicTheory.currentScale}`;
+        const modeText = document.getElementById('current-mode-text');
+        if (modeText) {
+            modeText.textContent = this.playMode.toUpperCase();
         }
     }
 }
