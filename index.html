@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Evolving Musical Instrument</title>
+  <link rel="stylesheet" href="styles.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;500;700;900&family=Rajdhani:wght@300;400;500;600;700&display=swap"
+    rel="stylesheet">
+</head>
+
+<body>
+  <!-- UI Pulse Overlay - Glows when notes are played -->
+  <div id="ui-pulse-overlay" class="ui-pulse-overlay"></div>
+
+  <!-- Start Screen -->
+  <div id="start-screen">
+    <div class="start-container">
+      <h1 class="title">EVOLVING INSTRUMENT</h1>
+      <p class="subtitle">Experimental Music Gadget</p>
+      <button id="start-button" class="start-btn">INITIALIZE SYSTEM</button>
+      <div class="ancient-pattern"></div>
+    </div>
+  </div>
+
+  <!-- OP-1 Body Wrapper -->
+  <div id="device-body" class="device-body">
+
+    <div class="device-top-bar">
+      <div class="modifier-indicators">
+        <span id="shift-indicator" class="mod-btn">SHIFT</span>
+        <span id="cmd-indicator" class="mod-btn">CMD</span>
+      </div>
+      <div class="transport-controls">
+        <button id="rec-btn" class="rec-btn">● REC</button>
+        <button id="clear-automation" class="action-btn">CLR AUTO</button>
+      </div>
+      <div class="logo">
+        <span class="logo-text">EVOLVING INSTRUMENT</span>
+      </div>
+      <div class="system-stats">
+        <span id="cpu-load">12%</span>
+        <span id="battery">88%</span>
+      </div>
+    </div>
+
+    <!-- Central OLED Display (Visualizer Area) -->
+    <div class="oled-screen">
+      <div id="visualizer-container" class="visualizer-container">
+        <canvas id="visualizer-canvas"></canvas>
+      </div>
+      <div class="screen-info">
+        <span id="current-mode-text">SYNTH</span>
+        <span id="bpm-status">120</span>
+      </div>
+    </div>
+
+    <!-- Main Control Surface -->
+    <div id="main-interface" style="display: none;" class="interface-grid">
+
+      <!-- Left Panel: Synth Controls -->
+      <section class="panel synth-panel">
+        <h2 class="panel-title">SYNTHESIZER</h2>
+
+        <div class="control-group">
+          <label class="control-label">WAVEFORM</label>
+          <select id="waveform-select" class="select-control">
+            <option value="sine">SINE</option>
+            <option value="square">SQUARE</option>
+            <option value="sawtooth">SAWTOOTH</option>
+            <option value="triangle">TRIANGLE</option>
+          </select>
+        </div>
+
+        <div class="control-group">
+          <label class="control-label">FILTER</label>
+          <input type="range" id="filter-cutoff" class="slider" min="100" max="5000" value="2000">
+        </div>
+
+        <div class="control-group">
+          <label class="control-label">MASTER VOL</label>
+          <input type="range" id="master-volume" class="slider" min="0" max="1" step="0.01" value="0.3">
+        </div>
+
+        <div class="mode-selector">
+          <button class="mode-btn active" data-mode="polyphonic">POLY</button>
+          <button class="mode-btn" data-mode="monophonic">MONO</button>
+          <button class="mode-btn" data-mode="chord">CHORD</button>
+        </div>
+      </section>
+
+      <!-- Center: Keyboard Visualization -->
+      <section class="panel keyboard-panel">
+        <h2 class="panel-title">KEYBOARD</h2>
+
+        <div class="keyboard-keys-container">
+          <!-- Black Keys -->
+          <div class="piano-keys black-keys">
+            <div class="key-spacer"></div>
+            <div class="piano-key black" data-key="w"></div>
+            <div class="piano-key black" data-key="e"></div>
+            <div class="key-spacer"></div>
+            <div class="piano-key black" data-key="y"></div>
+            <div class="piano-key black" data-key="u"></div>
+            <div class="piano-key black" data-key="i"></div>
+            <div class="key-spacer"></div>
+            <div class="piano-key black" data-key="p"></div>
+          </div>
+          <!-- White Keys -->
+          <div class="piano-keys white-keys">
+            <div class="piano-key white" data-key="a"></div>
+            <div class="piano-key white" data-key="s"></div>
+            <div class="piano-key white" data-key="d"></div>
+            <div class="piano-key white" data-key="f"></div>
+            <div class="piano-key white" data-key="g"></div>
+            <div class="piano-key white" data-key="h"></div>
+            <div class="piano-key white" data-key="j"></div>
+            <div class="piano-key white" data-key="k"></div>
+            <div class="piano-key white" data-key="l"></div>
+          </div>
+        </div>
+
+        <div class="octave-display-small">
+          OCT <span id="octave-num">4</span>
+        </div>
+      </section>
+
+      <!-- Right Panel: Music Theory -->
+      <section class="panel theory-panel">
+        <h2 class="panel-title">THEORY</h2>
+
+        <div class="control-group">
+          <label class="control-label">KEY</label>
+          <select id="key-select" class="select-control">
+            <option value="C">C</option>
+            <option value="C#">C# / Db</option>
+            <option value="D">D</option>
+            <option value="Eb">Eb</option>
+            <option value="E">E</option>
+            <option value="F">F</option>
+            <option value="F#">F# / Gb</option>
+            <option value="G">G</option>
+            <option value="Ab">Ab</option>
+            <option value="A">A</option>
+            <option value="Bb">Bb</option>
+            <option value="B">B</option>
+          </select>
+        </div>
+
+        <div class="control-group">
+          <label class="control-label">SCALE</label>
+          <select id="scale-select" class="select-control">
+            <option value="major">MAJOR</option>
+            <option value="minor">MINOR</option>
+            <option value="pentatonic-minor">PENTATONIC</option>
+            <option value="blues">BLUES</option>
+          </select>
+        </div>
+
+        <div class="progression-display">
+          <span id="progression-display" class="roman-numeral">—</span>
+        </div>
+      </section>
+
+      <!-- Bottom Panels Area -->
+      <section class="panel arp-panel">
+        <h2 class="panel-title">ARP</h2>
+        <div class="arp-controls-row">
+          <button id="arp-toggle" class="action-btn">START</button>
+          <input type="range" id="arp-bpm" class="slider" min="30" max="300" value="120">
+        </div>
+        <div class="arp-notes" id="arp-notes">
+          <!-- Dynamically populated or static placeholders -->
+          <button class="arp-note-btn" data-note="60">C</button>
+          <button class="arp-note-btn" data-note="62">D</button>
+          <button class="arp-note-btn" data-note="64">E</button>
+          <button class="arp-note-btn" data-note="67">G</button>
+          <button class="arp-note-btn" data-note="69">A</button>
+        </div>
+      </section>
+
+      <section class="panel fx-panel">
+        <h2 class="panel-title">FX XY</h2>
+        <div class="fx-pad-container">
+          <canvas id="fx-pad-canvas"></canvas>
+        </div>
+        <div class="fx-selector">
+          <button class="action-btn active" data-fx="stutter">STUT</button>
+          <button class="action-btn" data-fx="filter">FILT</button>
+          <button class="action-btn" data-fx="bitcrush">CRSH</button>
+        </div>
+      </section>
+
+      <section class="panel clip-panel" style="grid-column: span 2;">
+        <h2 class="panel-title">TRANS</h2>
+        <div id="clip-launcher-container"></div>
+      </section>
+
+    </div>
+  </div>
+
+  <script type="module" src="app.js"></script>
+</body>
+
+</html>
